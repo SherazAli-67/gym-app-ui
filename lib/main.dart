@@ -1,4 +1,5 @@
 import 'package:gym_app/constants/string_const.dart';
+import 'package:gym_app/router/router.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -11,13 +12,13 @@ class MyApp extends StatelessWidget {
   // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: StringConst.appTitle,
       theme: ThemeData(
-        
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        brightness: .dark
       ),
-      home: Scaffold(body: Center(child: Text("Gym App UI"),),)
+      routerConfig: router,
+      builder: (ctx, child) => child!,
     );
   }
 }
